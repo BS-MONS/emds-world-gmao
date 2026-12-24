@@ -5,6 +5,7 @@ Enables dynamic routing to isolated tenant databases based on:
   - Query parameter: `?tenant=<slug>`
   - Subdomain: `<slug>.yourdomain.com`
 Falls back cleanly to the default single-tenant database (`gmao.db`).
+Author: BS-MONS
 """
 
 import os

@@ -3,6 +3,7 @@
 Implements BOTH provisioning approaches:
   1. Option 1: SaaS Multi-Tenant Database Provisioner (Database-per-tenant architecture)
   2. Option 2: Standalone / Docker Instance Generator (Complete isolated instance with ports & docker-compose)
+Author: BS-MONS
 """
 
 import os

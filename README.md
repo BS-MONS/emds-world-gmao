@@ -72,3 +72,7 @@ manual, Supabase setup, and development reports.
 Local seed data provides `admin`, `manager`, `tech1`, and `tech2`. Development
 passwords and role details are documented in the user manual. Do not use seed
 credentials in production.
+
+## Author
+
+Created and maintained by **BS-MONS**.

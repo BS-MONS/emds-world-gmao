@@ -66,3 +66,7 @@ Then visit in your browser:
 - `DELETE /api/tenants/{slug}` — Removes tenant from registry and cleans up files
 - `GET /api/stats` — Summary KPIs (total instances, disk space used)
 
+---
+
+**Author:** BS-MONS
+

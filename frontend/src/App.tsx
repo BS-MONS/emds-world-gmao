@@ -142,6 +142,7 @@ export default function App() {
   }, [user, activePage]);
 
   useEffect(() => {
+    if (!user) return;
     loadNotifications();
     let interval: ReturnType<typeof setInterval> | null = null;
     const startPolling = () => {
@@ -168,7 +169,7 @@ export default function App() {
       stopPolling();
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [refreshTrigger]);
+  }, [refreshTrigger, user]);
 
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

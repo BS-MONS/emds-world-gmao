@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMDS World - GMAO Factory & Multi-Tenant Creator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0284c7',
+              600: '#0369a1',
+              700: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes pulse-slow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse-slow {
+      animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans selection:bg-brand-500 selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20">
+          <i class="fa-solid fa-industry text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight tracking-tight flex items-center gap-2">
+            EMDS GMAO Factory
+            <span class="text-xs bg-brand-500/20 text-brand-400 border border-brand-500/30 px-2 py-0.5 rounded-full font-mono font-normal">v2.0 Creator</span>
+          </h1>
+          <p class="text-xs text-slate-400">Multi-Tenant Database & Standalone Instance Provisioner</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-2 text-xs bg-slate-800/80 border border-slate-700/60 px-3 py-1.5 rounded-lg text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Engine Online</span>
+        </div>
+        <button onclick="openModal()" class="inline-flex items-center space-x-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-medium px-4 py-2 rounded-xl text-sm shadow-lg shadow-brand-600/30 transition transform active:scale-95">
+          <i class="fa-solid fa-plus"></i>
+          <span>Create New GMAO</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI / Statistics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium uppercase tracking-wider mb-2">
+          <span>Total GMAO Clients</span>
+          <i class="fa-solid fa-building text-brand-400 text-base"></i>
+        </div>
+        <div id="stat-total" class="text-3xl font-extrabold text-white">0</div>
+        <div class="text-xs text-slate-500 mt-1">Active company tenants</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium uppercase tracking-wider mb-2">
+          <span>Option 1: SaaS DBs</span>
+          <i class="fa-solid fa-database text-cyan-400 text-base"></i>
+        </div>
+        <div id="stat-saas" class="text-3xl font-extrabold text-white">0</div>
+        <div class="text-xs text-slate-500 mt-1">Isolated SQLite databases</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium uppercase tracking-wider mb-2">
+          <span>Option 2: Docker Instances</span>
+          <i class="fa-brands fa-docker text-indigo-400 text-base"></i>
+        </div>
+        <div id="stat-docker" class="text-3xl font-extrabold text-white">0</div>
+        <div class="text-xs text-slate-500 mt-1">Standalone containers / ports</div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-medium uppercase tracking-wider mb-2">
+          <span>Storage Managed</span>
+          <i class="fa-solid fa-hard-drive text-emerald-400 text-base"></i>
+        </div>
+        <div id="stat-storage" class="text-3xl font-extrabold text-white">0 KB</div>
+        <div class="text-xs text-slate-500 mt-1">Tenant databases total size</div>
+      </div>
+    </div>
+
+    <!-- Overview & Action Banner -->
+    <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950/60 border border-slate-700/60 rounded-2xl p-6 relative overflow-hidden">
+      <div class="max-w-2xl relative z-10 space-y-2">
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <span>Ready to deploy a new Company GMAO?</span>
+        </h2>
+        <p class="text-slate-300 text-sm leading-relaxed">
+          Fill in the client company information and our automated engine will initialize an isolated database, create all 24 GMAO tables, seed custom admin credentials, and provide a ready-to-use access URL or standalone docker package.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button onclick="openModal('saas_db')" class="bg-cyan-600/90 hover:bg-cyan-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5 shadow">
+            <i class="fa-solid fa-bolt"></i> Option 1: Fast SaaS Database
+          </button>
+          <button onclick="openModal('docker_standalone')" class="bg-indigo-600/90 hover:bg-indigo-500 text-white text-xs font-semibold px-3 py-2 rounded-lg transition inline-flex items-center gap-1.5 shadow">
+            <i class="fa-brands fa-docker"></i> Option 2: Standalone Docker Instance
+          </button>
+        </div>
+      </div>
+      <div class="hidden lg:block absolute -right-6 -bottom-8 opacity-10 text-9xl">
+        <i class="fa-solid fa-cubes"></i>
+      </div>
+    </div>
+
+    <!-- Provisioned Companies Table -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+      <div class="p-5 border-b border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-brand-400"></i>
+            <span>Provisioned GMAO Companies</span>
+          </h3>
+          <p class="text-xs text-slate-400 mt-0.5">List of all generated company instances and databases</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <input type="text" id="search-input" onkeyup="filterTable()" placeholder="Search company or slug..." class="bg-slate-950 border border-slate-700/80 rounded-xl px-3 py-1.5 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brand-500 w-full sm:w-64">
+          <button onclick="loadTenants()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 p-2 rounded-xl text-xs transition" title="Refresh">
+            <i class="fa-solid fa-rotate"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-950/60 text-slate-400 uppercase font-semibold text-[11px] border-b border-slate-800">
+            <tr>
+              <th class="py-3 px-4">Company</th>
+              <th class="py-3 px-4">Slug / ID</th>
+              <th class="py-3 px-4">Architecture Mode</th>
+              <th class="py-3 px-4">Admin Account</th>
+              <th class="py-3 px-4">DB Size</th>
+              <th class="py-3 px-4">Created Date</th>
+              <th class="py-3 px-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tenants-table-body" class="divide-y divide-slate-800/60">
+            <!-- Populated dynamically via JS -->
+            <tr>
+              <td colspan="7" class="py-8 text-center text-slate-500">
+                <i class="fa-solid fa-spinner fa-spin text-xl text-brand-400 mb-2"></i>
+                <p>Loading GMAO instances...</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Company Modal -->
+  <div id="create-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/50">
+        <div class="flex items-center space-x-3">
+          <div class="w-8 h-8 rounded-lg bg-brand-600/20 text-brand-400 border border-brand-500/30 flex items-center justify-center">
+            <i class="fa-solid fa-plus text-sm"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-white text-base">Provision New GMAO Instance</h3>
+            <p class="text-xs text-slate-400">Generates isolated database, tables, and admin credentials</p>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white transition">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Form) -->
+      <form id="create-form" onsubmit="handleCreate(event)" class="p-6 overflow-y-auto space-y-5">
+        
+        <!-- Architecture Choice Tabs -->
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">1. Select Architecture Mode</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="relative flex flex-col p-3.5 bg-slate-950 border border-slate-700 rounded-xl cursor-pointer hover:border-cyan-500 transition has-[:checked]:border-cyan-500 has-[:checked]:bg-cyan-950/20">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-xs text-white flex items-center gap-2">
+                  <i class="fa-solid fa-database text-cyan-400"></i> Option 1: SaaS DB
+                </span>
+                <input type="radio" name="mode" value="saas_db" checked onchange="toggleModeFields()" class="text-cyan-500 focus:ring-0">
+              </div>
+              <p class="text-[11px] text-slate-400 leading-snug">Isolated SQLite database file routed dynamically through single backend. Ultra lightweight.</p>
+            </label>
+
+            <label class="relative flex flex-col p-3.5 bg-slate-950 border border-slate-700 rounded-xl cursor-pointer hover:border-indigo-500 transition has-[:checked]:border-indigo-500 has-[:checked]:bg-indigo-950/20">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-bold text-xs text-white flex items-center gap-2">
+                  <i class="fa-brands fa-docker text-indigo-400"></i> Option 2: Standalone Docker
+                </span>
+                <input type="radio" name="mode" value="docker_standalone" onchange="toggleModeFields()" class="text-indigo-500 focus:ring-0">
+              </div>
+              <p class="text-[11px] text-slate-400 leading-snug">Full folder with docker-compose.yml, isolated database, and custom ports for self-hosting.</p>
+            </label>
+          </div>
+        </div>
+
+        <!-- Company Information -->
+        <div class="space-y-3">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">2. Company Information</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Company Name *</label>
+              <input type="text" id="company_name" required oninput="autoSlugify(this.value)" placeholder="e.g. Acme Industries" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">URL Identifier / Slug *</label>
+              <input type="text" id="company_slug" required placeholder="e.g. acme-industries" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500 font-mono">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Industry / Sector</label>
+              <select id="industry" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+                <option value="Automobile / Métallurgie">Automobile & Métallurgie</option>
+                <option value="Agroalimentaire">Agroalimentaire</option>
+                <option value="Pharmaceutique & Chimie">Pharmaceutique & Chimie</option>
+                <option value="Logistique & Entrepôt">Logistique & Entrepôt</option>
+                <option value="General Manufacturing" selected>Industrie Générale</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Phone / Contact</label>
+              <input type="text" id="phone" placeholder="+33 1 23 45 67 89" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Address / Plant Location</label>
+            <input type="text" id="address" placeholder="e.g. Zone Industrielle Nord, 69000 Lyon" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+          </div>
+        </div>
+
+        <!-- Company Admin Credentials -->
+        <div class="space-y-3">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400">3. Company Administrator Account</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Admin Full Name</label>
+              <input type="text" id="admin_name" value="Directeur Technique" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Admin Email *</label>
+              <input type="email" id="admin_email" required placeholder="admin@company.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Initial Password *</label>
+              <input type="text" id="admin_password" value="Admin2026!" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500 font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- Standalone Custom Ports (Only shown for Option 2) -->
+        <div id="standalone-ports-section" class="space-y-3 hidden bg-slate-950/60 border border-indigo-900/40 rounded-xl p-3.5">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-indigo-400">4. Custom Ports (Docker Standalone)</label>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Backend Port (FastAPI)</label>
+              <input type="number" id="backend_port" placeholder="Auto-assigned (e.g. 8001)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 font-mono">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Frontend Port (Web UI)</label>
+              <input type="number" id="frontend_port" placeholder="Auto-assigned (e.g. 3001)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500 font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="pt-3 border-t border-slate-800 flex items-center justify-end space-x-3">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs text-slate-400 hover:text-white transition">Cancel</button>
+          <button type="submit" id="submit-btn" class="bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-semibold px-5 py-2 rounded-xl text-xs shadow-lg transition flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span>Generate GMAO Instance</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Notification Modal -->
+  <div id="success-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-emerald-500/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-white text-base">GMAO Created Successfully!</h3>
+          <p class="text-xs text-slate-400" id="success-subtitle">Database provisioned & initialized</p>
+        </div>
+      </div>
+      
+      <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2 text-xs font-mono text-slate-300" id="success-details">
+        <!-- Injected via JS -->
+      </div>
+
+      <div class="flex justify-end space-x-2 pt-2">
+        <button onclick="closeSuccessModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-4 py-2 rounded-xl transition">Done</button>
+        <a id="success-access-btn" href="#" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition inline-flex items-center gap-1.5 shadow">
+          <span>Open GMAO</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+    EMDS World GMAO Factory • Multi-Tenant Automation Platform
+  </footer>
+
+  <!-- Client Script -->
+  <script>
+    let tenants = [];
+
+    function autoSlugify(text) {
+      const slugInput = document.getElementById('company_slug');
+      const slug = text.toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, '')
+        .replace(/[\s_-]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      slugInput.value = slug;
+
+      // Auto update email if default
+      const emailInput = document.getElementById('admin_email');
+      if (!emailInput.value || emailInput.value.includes('@company.com')) {
+        emailInput.value = `admin@${slug || 'company'}.com`;
+      }
+    }
+
+    function toggleModeFields() {
+      const mode = document.querySelector('input[name="mode"]:checked').value;
+      const portsSection = document.getElementById('standalone-ports-section');
+      if (mode === 'docker_standalone') {
+        portsSection.classList.remove('hidden');
+      } else {
+        portsSection.classList.add('hidden');
+      }
+    }
+
+    function openModal(defaultMode) {
+      if (defaultMode) {
+        document.querySelector(`input[name="mode"][value="${defaultMode}"]`).checked = true;
+        toggleModeFields();
+      }
+      document.getElementById('create-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('create-modal').classList.add('hidden');
+    }
+
+    function closeSuccessModal() {
+      document.getElementById('success-modal').classList.add('hidden');
+      loadTenants();
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+        document.getElementById('stat-total').innerText = data.total_instances || 0;
+        document.getElementById('stat-saas').innerText = data.saas_tenants_count || 0;
+        document.getElementById('stat-docker').innerText = data.standalone_instances_count || 0;
+        document.getElementById('stat-storage').innerText = `${data.total_storage_kb || 0} KB`;
+      } catch (e) {
+        console.error('Error fetching stats:', e);
+      }
+    }
+
+    async function loadTenants() {
+      try {
+        const res = await fetch('/api/tenants');
+        tenants = await res.json();
+        renderTable(tenants);
+        loadStats();
+      } catch (e) {
+        console.error('Error loading tenants:', e);
+        document.getElementById('tenants-table-body').innerHTML = `
+          <tr><td colspan="7" class="py-6 text-center text-rose-400">Failed to load instances. Is the creator backend running?</td></tr>
+        `;
+      }
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById('tenants-table-body');
+      if (list.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-12 text-center text-slate-500">
+              <i class="fa-solid fa-folder-open text-3xl mb-3 text-slate-600 block"></i>
+              No companies provisioned yet. Click "Create New GMAO" above to get started!
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list.map(item => {
+        const isSaaS = item.mode === 'saas_db';
+        const modeBadge = isSaaS 
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20"><i class="fa-solid fa-database"></i> SaaS DB</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20"><i class="fa-brands fa-docker"></i> Standalone</span>`;
+
+        const portBadge = item.frontend_port ? `<span class="text-[10px] text-slate-400 font-mono">Port ${item.frontend_port}</span>` : '';
+
+        return `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4 font-semibold text-white">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded-lg bg-slate-800 flex items-center justify-center text-brand-400 font-bold text-xs">
+                  ${item.company_name ? item.company_name.substring(0, 2).toUpperCase() : 'GM'}
+                </div>
+                <div>
+                  <div class="text-slate-100 font-bold">${item.company_name}</div>
+                  <div class="text-[10px] text-slate-400 font-normal">${item.industry || 'Manufacturing'}</div>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 font-mono text-slate-300 font-medium">${item.slug}</td>
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-2">
+                ${modeBadge}
+                ${portBadge}
+              </div>
+            </td>
+            <td class="py-3 px-4">
+              <div class="text-slate-200 font-mono text-[11px]">${item.admin_email}</div>
+              <div class="text-slate-500 text-[10px]">User: ${item.admin_username}</div>
+            </td>
+            <td class="py-3 px-4 font-mono text-slate-400">${item.db_size_kb || 0} KB</td>
+            <td class="py-3 px-4 text-slate-400 text-[11px]">${item.created_at || 'Just now'}</td>
+            <td class="py-3 px-4 text-right space-x-1">
+              <a href="${item.access_url || '#'}" target="_blank" class="inline-block p-1.5 bg-slate-800 hover:bg-brand-600 text-slate-300 hover:text-white rounded-lg transition" title="Open GMAO">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+              <a href="/api/tenants/${item.slug}/db" download="${item.slug}-gmao.db" class="inline-block p-1.5 bg-slate-800 hover:bg-emerald-600 text-slate-300 hover:text-white rounded-lg transition" title="Download Database">
+                <i class="fa-solid fa-download"></i>
+              </a>
+              <button onclick="deleteTenant('${item.slug}')" class="p-1.5 bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white rounded-lg transition" title="Delete Instance">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function filterTable() {
+      const q = document.getElementById('search-input').value.toLowerCase();
+      const filtered = tenants.filter(t => 
+        (t.company_name && t.company_name.toLowerCase().includes(q)) ||
+        (t.slug && t.slug.toLowerCase().includes(q)) ||
+        (t.admin_email && t.admin_email.toLowerCase().includes(q))
+      );
+      renderTable(filtered);
+    }
+
+    async function handleCreate(e) {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Provisioning...`;
+
+      const payload = {
+        company_name: document.getElementById('company_name').value,
+        company_slug: document.getElementById('company_slug').value,
+        industry: document.getElementById('industry').value,
+        phone: document.getElementById('phone').value,
+        address: document.getElementById('address').value,
+        admin_name: document.getElementById('admin_name').value,
+        admin_email: document.getElementById('admin_email').value,
+        admin_password: document.getElementById('admin_password').value,
+        mode: document.querySelector('input[name="mode"]:checked').value,
+        backend_port: parseInt(document.getElementById('backend_port').value) || null,
+        frontend_port: parseInt(document.getElementById('frontend_port').value) || null
+      };
+
+      try {
+        const res = await fetch('/api/tenants/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.detail || 'Failed to create instance');
+
+        closeModal();
+        showSuccessModal(result);
+      } catch (err) {
+        alert('Error: ' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i class="fa-solid fa-wand-magic-sparkles"></i> Generate GMAO Instance`;
+      }
+    }
+
+    function showSuccessModal(tenant) {
+      document.getElementById('success-subtitle').innerText = `Created for ${tenant.company_name} (${tenant.slug})`;
+      document.getElementById('success-details').innerHTML = `
+        <div><strong>Status:</strong> Provisioned & Ready</div>
+        <div><strong>Mode:</strong> ${tenant.mode}</div>
+        <div><strong>Admin Email:</strong> ${tenant.admin_email}</div>
+        <div><strong>Admin Username:</strong> ${tenant.admin_username}</div>
+        <div><strong>Database Path:</strong> ${tenant.db_path}</div>
+        ${tenant.instance_dir ? `<div><strong>Instance Directory:</strong> ${tenant.instance_dir}</div>` : ''}
+        ${tenant.frontend_port ? `<div><strong>Frontend URL:</strong> http://localhost:${tenant.frontend_port}</div>` : ''}
+        ${tenant.backend_port ? `<div><strong>Backend URL:</strong> http://localhost:${tenant.backend_port}</div>` : ''}
+      `;
+      const btn = document.getElementById('success-access-btn');
+      btn.href = tenant.access_url || '#';
+      document.getElementById('success-modal').classList.remove('hidden');
+    }
+
+    async function deleteTenant(slug) {
+      if (!confirm(`Are you sure you want to delete tenant '${slug}' and all its data?`)) return;
+      try {
+        const res = await fetch(`/api/tenants/${slug}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error('Failed to delete');
+        loadTenants();
+      } catch (err) {
+        alert('Delete failed: ' + err.message);
+      }
+    }
+
+    // Initial load
+    loadTenants();
+  </script>
+</body>
+</html>
+

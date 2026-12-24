@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EMDS World API",
+    "description": "API de Gestion de Maintenance Assistée par Ordinateur (CMMS)",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Connexion utilisateur",
+        "description": "Exécute l'authentification et renvoie un jeton JWT.",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "username": { "type": "string" },
+                  "password": { "type": "string" }
+                },
+                "required": ["username", "password"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Jeton JWT généré avec succès."
+          }
+        }
+      }
+    },
+    "/api/equipments/": {
+      "get": {
+        "tags": ["equipments"],
+        "summary": "Lister les équipements",
+        "responses": {
+          "200": {
+            "description": "Liste des équipements du parc."
+          }
+        }
+      },
+      "post": {
+        "tags": ["equipments"],
+        "summary": "Créer un équipement",
+        "responses": {
+          "201": {
+            "description": "Équipement créé."
+          }
+        }
+      }
+    },
+    "/api/work-orders/": {
+      "get": {
+        "tags": ["work-orders"],
+        "summary": "Lister les ordres de travail (WO)",
+        "responses": {
+          "200": {
+            "description": "Liste des WO planifiés ou terminés."
+          }
+        }
+      },
+      "post": {
+        "tags": ["work-orders"],
+        "summary": "Planifier une intervention",
+        "responses": {
+          "201": {
+            "description": "Intervention créée."
+          }
+        }
+      }
+    },
+    "/api/parts/": {
+      "get": {
+        "tags": ["parts"],
+        "summary": "Lister les pièces détachées",
+        "responses": {
+          "200": {
+            "description": "Inventaire des pièces détachées."
+          }
+        }
+      }
+    },
+    "/api/dashboard/kpis": {
+      "get": {
+        "tags": ["dashboard"],
+        "summary": "Récupérer les KPIs du tableau de bord",
+        "description": "Calcule le TRS (OEE), la disponibilité, le MTBF et le MTTR.",
+        "responses": {
+          "200": {
+            "description": "Valeurs des KPIs calculés."
+          }
+        }
+      }
+    }
+  }
+}

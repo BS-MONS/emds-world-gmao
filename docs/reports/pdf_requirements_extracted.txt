@@ -1,0 +1,475 @@
+ 
+CAHIER DES CHARGES 
+Application de Gestion de Maintenance Assistée par Ordinateur (GMAO 
+/ CMMS) 
+Version 1.0 
+Juillet 2026 
+ 
+
+Sommaire 
+Sommaire ....................................................................................................................................................... 2 
+1. Présentation du projet ............................................................................................................................... 4 
+1.1 Contexte ............................................................................................................................................... 4 
+1.2 Objectifs du projet ............................................................................................................................... 4 
+1.3 Périmètre du projet .............................................................................................................................. 4 
+2. Description générale de l'application ........................................................................................................ 4 
+2.1 Utilisateurs et rôles .............................................................................................................................. 4 
+3. Exigences fonctionnelles ............................................................................................................................ 5 
+3.1 Module Gestion des équipements ...................................................................................................... 5 
+3.2 Module Maintenance ........................................................................................................................... 5 
+3.2.1 Planification hebdomadaire ......................................................................................................... 5 
+3.2.2 Checklist de maintenance ............................................................................................................. 6 
+3.3 Module Pièces de rechange ................................................................................................................. 6 
+3.4 Module Achats / Bons de commande ................................................................................................. 6 
+3.5 Module Fournisseurs ............................................................................................................................ 6 
+3.6 Tableau de bord ................................................................................................................................... 6 
+3.7 Notifications ......................................................................................................................................... 7 
+3.8 Recherche globale ................................................................................................................................ 7 
+3.9 Rapports et exports .............................................................................................................................. 7 
+3.10 Fonctionnalités mobiles ..................................................................................................................... 7 
+4. Exigences techniques ................................................................................................................................. 7 
+4.1 Architecture et stack technologique ................................................................................................... 7 
+4.2 Modèle de données ............................................................................................................................. 7 
+4.3 Sécurité ................................................................................................................................................. 8 
+4.4 Option : Application mobile native ..................................................................................................... 8 
+5. Exigences non fonctionnelles..................................................................................................................... 8 
+6. Fonctionnalités avancées (optionnelles / bonus) ..................................................................................... 9 
+6.1 Intelligence artificielle .......................................................................................................................... 9 
+6.2 OCR et vision par ordinateur ............................................................................................................... 9 
+6.3 QR Code et NFC .................................................................................................................................... 9 
+6.4 Plan interactif de l'usine ....................................................................................................................10 
+6.5 Tableau de bord temps réel ...............................................................................................................10 
+6.6 Gestion intelligente des pièces de rechange .....................................................................................10 
+6.7 Achat automatique ............................................................................................................................11 
+6.8 Planification intelligente de la maintenance.....................................................................................11 
+6.9 Notifications avancées .......................................................................................................................11 
+
+6.10 Score de santé de la machine ..........................................................................................................11 
+6.11 Historique de maintenance (timeline) ............................................................................................11 
+6.12 Gestion documentaire .....................................................................................................................11 
+6.13 Checklists numériques avancées .....................................................................................................11 
+6.14 Saisie vocale .....................................................................................................................................12 
+6.15 Géolocalisation (GPS) .......................................................................................................................12 
+6.16 Gestion des techniciens ...................................................................................................................12 
+6.17 Support multi-site ............................................................................................................................12 
+6.18 Intégration IoT ..................................................................................................................................12 
+6.19 Analyse des coûts .............................................................................................................................12 
+6.20 Analyse des pannes ..........................................................................................................................13 
+6.21 Cycle de vie des équipements ..........................................................................................................13 
+6.22 Journal d'audit avancé .....................................................................................................................13 
+6.23 Portail fournisseurs ..........................................................................................................................13 
+6.24 Gestion d'entrepôt ...........................................................................................................................13 
+6.25 Application mobile avancée ............................................................................................................13 
+6.26 Analytique prédictive .......................................................................................................................13 
+6.27 Rapports personnalisés ....................................................................................................................13 
+7. Livrables attendus ....................................................................................................................................13 
+8. Contraintes et hypothèses .......................................................................................................................14 
+Annexe – Glossaire .......................................................................................................................................14 
+ 
+ 
+
+Cahier des charges – GMAO / CMMS 
+Page 4 / 14 
+1. Présentation du projet 
+1.1 Contexte 
+L'entreprise souhaite se doter d'une application professionnelle de Gestion de Maintenance Assistée par 
+Ordinateur (GMAO), permettant de suivre l'ensemble du cycle de vie de son parc d'équipements 
+industriels : planification des interventions, gestion des pièces de rechange, suivi des fournisseurs, et 
+pilotage de la performance de maintenance via des indicateurs clés (MTBF, MTTR, disponibilité). 
+L'application doit être moderne, responsive, sécurisée et évolutive, afin de s'adapter à la croissance du 
+parc équipement et du nombre d'utilisateurs. 
+1.2 Objectifs du projet 
+• Centraliser la gestion des équipements, de la maintenance et des pièces de rechange dans un outil 
+unique. 
+• Réduire les temps d'arrêt (downtime) grâce à une planification proactive de la maintenance 
+préventive. 
+• Améliorer la traçabilité des interventions grâce à des checklists numériques et un historique 
+complet. 
+• Optimiser la gestion des stocks de pièces de rechange et automatiser les commandes fournisseurs. 
+• Fournir aux responsables des indicateurs de performance fiables (KPI, tableaux de bord, rapports). 
+• Permettre aux techniciens d'intervenir efficacement sur le terrain, y compris depuis un mobile. 
+1.3 Périmètre du projet 
+Le périmètre couvre la conception, le développement et le déploiement d'une application web 
+responsive (utilisable sur mobile) comprenant : la gestion des utilisateurs et rôles, la gestion des 
+équipements, la gestion de la maintenance (préventive, corrective, prédictive, urgente), la gestion des 
+pièces de rechange et des achats, la gestion des fournisseurs, un tableau de bord avec indicateurs, un 
+système de notifications, un moteur de recherche global, et un module de rapports exportables. 
+2. Description générale de l'application 
+2.1 Utilisateurs et rôles 
+L'application distingue trois profils utilisateurs, chacun disposant de droits d'accès spécifiques (contrôle 
+d'accès basé sur les rôles - RBAC) : 
+Rôle Principales permissions 
+Administrateur 
+Gestion des utilisateurs et des droits ; création/édition/suppression des 
+équipements ; supervision de toute la maintenance ; gestion des fournisseurs et 
+des pièces de rechange ; consultation des rapports ; export PDF/Excel. 
+Responsable Maintenance 
+Création manuelle d'équipements ; import Excel des équipements ; affectation 
+des techniciens ; planification des interventions ; validation des maintenances 
+réalisées ; gestion du stock de pièces ; consultation du tableau de bord.  
+
+Cahier des charges – GMAO / CMMS 
+Page 5 / 14 
+Rôle Principales permissions 
+Technicien 
+Consultation des interventions assignées ; réalisation des checklists ; ajout de 
+photos ; scan de QR Code ; signalement d'anomalies ; demande de pièces de 
+rechange ; clôture des ordres de travail. 
+3. Exigences fonctionnelles 
+3.1 Module Gestion des équipements 
+Chaque équipement doit disposer d'une fiche complète comprenant les informations suivantes : 
+Catégorie Champs 
+Identification Nom, ID équipement, QR Code, Code-barres, N° de série, N° d'actif 
+Médias Photo principale, photos multiples, capture caméra 
+Caractéristiques Modèle, Fabricant, Fournisseur, Catégorie, Département, Ligne de production, 
+Emplacement 
+Dates Date de fabrication, date d'achat, date d'installation, fin de garantie 
+Statut En marche, En maintenance, En panne, Hors service 
+Autres Description, notes 
+Fonctionnalités attendues : 
+• Création, modification et suppression d'équipements (Administrateur, Responsable Maintenance). 
+• Import d'équipements en masse depuis un fichier Excel. 
+• Gestion des photos : upload depuis le PC, capture directe depuis la caméra, remplacement, stockage 
+multiple, zoom. 
+• Génération automatique d'un QR Code unique par équipement ; le scan du QR Code doit ouvrir 
+directement la fiche machine. 
+• Génération et lecture de codes-barres. 
+3.2 Module Maintenance 
+L'application doit prendre en charge quatre types de maintenance : 
+Type de maintenance Description 
+Préventive Intervention planifiée à intervalle régulier (temps ou heures de 
+fonctionnement). 
+Corrective Intervention suite à une panne ou anomalie constatée. 
+Prédictive Intervention basée sur l'analyse de données/capteurs IoT. 
+Urgente Intervention immédiate suite à un arrêt critique de production. 
+Chaque intervention (ordre de travail) doit comporter : date, heure, technicien assigné, équipement 
+concerné, priorité, durée estimée, durée réelle, et statut (Planifiée, En cours, En attente de pièces, 
+Terminée, Annulée). 
+3.2.1 Planification hebdomadaire 
+
+Cahier des charges – GMAO / CMMS 
+Page 6 / 14 
+Un calendrier / tableau hebdomadaire doit afficher toutes les machines sur 7 colonnes (Lundi à 
+Dimanche). Chaque cellule affiche le type de maintenance, le technicien assigné, la progression et un 
+code couleur selon le statut. La planification doit supporter le glisser-déposer (drag & drop), le report 
+d'intervention, et l'envoi de rappels automatiques. 
+3.2.2 Checklist de maintenance 
+Chaque machine dispose de sa propre checklist personnalisable (exemples : inspection visuelle, niveau 
+d'huile, pression hydraulique, roulements, température, état des courroies, lubrification, connexions 
+électriques, dispositifs de sécurité, arrêt d'urgence, nettoyage). Le technicien peut cocher les tâches 
+réalisées, ajouter des commentaires, joindre des photos, enregistrer des mesures et signer 
+numériquement l'intervention. 
+3.3 Module Pièces de rechange 
+Chaque équipement est lié à une liste de pièces de rechange compatibles. Pour chaque pièce : nom, 
+code, photo, description, machines compatibles, fournisseur, fabricant, quantité, stock 
+minimum/maximum, emplacement de stockage, prix unitaire, délai d'approvisionnement (lead time). 
+• Alerte automatique en cas de stock bas. 
+• Recherche multicritère : par machine, référence, fournisseur, fabricant, catégorie, QR Code ou code-
+barres. 
+• Lien vers les sites web des fournisseurs, si disponible. 
+3.4 Module Achats / Bons de commande 
+Lorsque le stock atteint le seuil minimum, une demande d'achat doit être générée automatiquement. Le 
+bon de commande contient : fournisseur, pièces demandées, quantité, prix, date de livraison, statut. Le 
+workflow suit les étapes : Besoin → Approbation → Commandé → Livré → Installé. 
+3.5 Module Fournisseurs 
+Fiche fournisseur : raison sociale, adresse, contact, e-mail, téléphone, site web, délai de livraison, note 
+(rating). La fiche doit également afficher l'historique des commandes, le dernier achat et le montant total 
+dépensé. 
+3.6 Tableau de bord 
+Un tableau de bord moderne doit présenter les indicateurs suivants, avec graphiques : 
+Indicateur Description 
+Nombre de machines Total du parc équipement 
+Machines en marche / maintenance / panne Répartition par statut en temps réel 
+Ordres de travail ouverts / clôturés Suivi de l'activité de maintenance 
+Coût de maintenance (mensuel/global) Suivi budgétaire 
+Stock pièces de rechange & alertes stock bas Suivi des approvisionnements 
+OEE (Overall Equipment Effectiveness) Taux de rendement global 
+MTBF Temps moyen entre pannes 
+
+Cahier des charges – GMAO / CMMS 
+Page 7 / 14 
+Indicateur Description 
+MTTR Temps moyen de réparation 
+Disponibilité des équipements Taux de disponibilité (%) 
+Nombre de pannes Fréquence des défaillances 
+Heures de main d'œuvre Suivi de la charge de travail des techniciens 
+Consommation énergétique Suivi énergétique par machine/site 
+Émissions de CO₂ Suivi de l'empreinte environnementale 
+Productivité Indicateur global de performance de production 
+3.7 Notifications 
+Le système doit générer des notifications (in-app et e-mail) pour : maintenance à venir, maintenance en 
+retard, stock bas, approbation d'achat requise, panne machine, expiration de garantie. 
+3.8 Recherche globale 
+Un moteur de recherche transversal doit permettre de retrouver rapidement : nom ou numéro de 
+machine, QR Code, numéro de série, fournisseur, pièce de rechange, technicien. 
+3.9 Rapports et exports 
+L'application doit générer les rapports suivants, exportables en PDF et Excel : rapport équipement, 
+historique de maintenance, performance des techniciens, consommation de pièces de rechange, temps 
+d'arrêt machine, coût de maintenance, analyse des pannes. 
+3.10 Fonctionnalités mobiles 
+Les techniciens doivent pouvoir, depuis un mobile : scanner un QR Code, ouvrir la fiche machine, réaliser 
+la checklist de maintenance, prendre et téléverser des photos, clôturer l'ordre de travail. 
+4. Exigences techniques 
+4.1 Architecture et stack technologique 
+• Backend : Python (Django ou FastAPI), architecture en couches (Clean Architecture). 
+• Base de données : PostgreSQL. 
+• Frontend : React ou Next.js, interface responsive. 
+• API : REST, documentée avec Swagger / OpenAPI. 
+• Authentification : JWT (JSON Web Token). 
+• Conteneurisation : Docker, pour faciliter le déploiement et la scalabilité. 
+• Mobile : application web responsive, ou application mobile native (React Native / Flutter) — voir 
+section 4.4. 
+4.2 Modèle de données 
+La base de données relationnelle doit couvrir, a minima, les domaines suivants : 
+
+Cahier des charges – GMAO / CMMS 
+Page 8 / 14 
+Domaine Entités principales 
+Utilisateurs & Sécurité Users, Roles, Permissions, AuditLogs 
+Équipements Equipment, Categories, Departments, Locations, Photos, Documents 
+Maintenance MaintenancePlans, WorkOrders, Checklists, ChecklistItems, 
+MaintenanceHistory 
+Stock & Achats SpareParts, Inventory, Suppliers, PurchaseOrders 
+Système Notifications 
+Les livrables techniques attendus incluent : le diagramme entité-association (ER), le script SQL du schéma, 
+la documentation des endpoints API, et le schéma des relations entre entités. 
+4.3 Sécurité 
+• Authentification par JWT. 
+• Authentification à deux facteurs (2FA). 
+• Contrôle d'accès basé sur les rôles (RBAC) selon les profils définis. 
+• Chiffrement des mots de passe et des données sensibles. 
+• Journal d'audit (audit logs) et historique des activités. 
+• Gestion des sessions utilisateur (expiration, déconnexion à distance). 
+• Sauvegardes automatiques et régulières de la base de données. 
+• Gestion de clés API pour les intégrations tierces (capteurs IoT, portail fournisseurs, etc.). 
+4.4 Option : Application mobile native 
+Au-delà de l'application web responsive, la solution peut également être développée sous la forme d'une 
+application mobile native (iOS et Android), en complément ou en remplacement de l'accès mobile via 
+navigateur. Cette option est particulièrement adaptée aux techniciens travaillant sur le terrain. 
+• Technologies envisageables : React Native ou Flutter, pour une base de code unique iOS/Android. 
+• Connexion à la même API REST que l'application web, garantissant une cohérence des données. 
+• Fonctionnement hors-ligne avec synchronisation automatique à la reconnexion. 
+• Accès natif aux fonctionnalités du terminal : appareil photo, scanner QR Code/NFC, GPS, 
+notifications push, microphone (saisie vocale). 
+• Publication sur l'App Store (iOS) et le Google Play Store (Android). 
+Ce choix technique (application native vs. web responsive) sera à confirmer avec le client selon le budget 
+et les délais du projet ; les deux approches restent compatibles avec l'ensemble des exigences 
+fonctionnelles décrites dans ce document. 
+5. Exigences non fonctionnelles 
+Critère Exigence 
+Performance Temps de réponse < 2 s pour les opérations courantes ; support de plusieurs 
+centaines d'équipements et d'utilisateurs simultanés. 
+Disponibilité Objectif de disponibilité ≥ 99 % ; sauvegardes régulières de la base de données.  
+
+Cahier des charges – GMAO / CMMS 
+Page 9 / 14 
+Critère Exigence 
+Sécurité Authentification JWT, contrôle d'accès basé sur les rôles (RBAC), chiffrement des mots 
+de passe, journal d'audit. 
+Ergonomie Interface moderne, responsive, inspirée de MaintainX, UpKeep, Limble et Fiix CMMS.  
+Compatibilité Fonctionnement sur navigateurs modernes et sur mobile (Web responsive).  
+Scalabilité Architecture conteneurisée (Docker) permettant le passage à l'échelle. 
+Maintenabilité Code propre, architecture en couches (Clean Architecture), documentation technique.  
+6. Fonctionnalités avancées (optionnelles / bonus) 
+Les fonctionnalités suivantes pourront être intégrées dans une phase ultérieure du projet (V2), afin 
+d'enrichir les capacités de la GMAO avec de l'intelligence artificielle, de l'IoT et de l'analytique avancée. 
+6.1 Intelligence artificielle 
+Fonctionnalité IA Description 
+Recommandation de date de 
+maintenance 
+L'IA propose la prochaine date de maintenance en se basant sur le rapport du 
+technicien lors de la dernière intervention. 
+Analyse des pannes récurrentes Détection automatique des schémas de pannes répétitives sur un équipement 
+ou une famille d'équipements. 
+Suggestion de composant défaillant L'IA suggère le composant le plus probablement en cause à partir des 
+symptômes déclarés. 
+Chatbot de maintenance Assistant conversationnel répondant aux questions techniques des 
+utilisateurs. 
+Génération automatique d'ordres de 
+travail 
+Création automatique d'un ordre de travail à partir du rapport texte d'un 
+technicien. 
+Analyse d'images Analyse des photos téléversées pour détecter fuites, rouille, fissures ou 
+courroies endommagées. 
+6.2 OCR et vision par ordinateur 
+Plutôt que de saisir manuellement les informations d'une machine, le technicien peut scanner la plaque 
+signalétique : 
+Étape Description 
+Scan Le technicien photographie la plaque signalétique de la machine. 
+Extraction OCR Le système extrait automatiquement : modèle, numéro de série, fabricant, tension, 
+puissance, date de fabrication. 
+Création automatique La fiche équipement est créée automatiquement à partir des données extraites, sans 
+saisie manuelle. 
+6.3 QR Code et NFC 
+
+Cahier des charges – GMAO / CMMS 
+Page 10 / 14 
+Chaque machine est équipée d'un QR Code et, en option, d'un tag NFC : 
+Support Contenu accessible après scan 
+QR Code Historique machine, checklist de maintenance, pièces de rechange, manuels, vidéos, 
+pannes précédentes. 
+Tag NFC Mêmes informations, accessibles par simple approche du terminal mobile (sans 
+ouverture d'appareil photo). 
+6.4 Plan interactif de l'usine 
+Une cartographie interactive remplace la simple liste d'équipements : plan de l'usine avec zones (ateliers, 
+entrepôt, lignes de production), machines positionnées sur le plan, code couleur selon le statut (vert = en 
+marche, jaune = en maintenance, rouge = en panne), et clic sur une machine pour ouvrir sa fiche 
+détaillée. 
+6.5 Tableau de bord temps réel 
+Le tableau de bord avancé enrichit les indicateurs du chapitre 3.6 avec des indicateurs de performance 
+industrielle et environnementale, ainsi que plusieurs types de graphiques (courbes, camemberts, 
+diagrammes de Pareto, heatmaps) : 
+Indicateur Description 
+Nombre de machines Total du parc équipement 
+Machines en marche / maintenance / panne Répartition par statut en temps réel 
+Ordres de travail ouverts / clôturés Suivi de l'activité de maintenance 
+Coût de maintenance (mensuel/global) Suivi budgétaire 
+Stock pièces de rechange & alertes stock bas Suivi des approvisionnements 
+OEE (Overall Equipment Effectiveness) Taux de rendement global 
+MTBF Temps moyen entre pannes 
+MTTR Temps moyen de réparation 
+Disponibilité des équipements Taux de disponibilité (%) 
+Nombre de pannes Fréquence des défaillances 
+Heures de main d'œuvre Suivi de la charge de travail des techniciens 
+Consommation énergétique Suivi énergétique par machine/site 
+Émissions de CO₂ Suivi de l'empreinte environnementale 
+Productivité Indicateur global de performance de production 
+6.6 Gestion intelligente des pièces de rechange 
+Pour chaque pièce de rechange, le système gère : machines compatibles, pièces alternatives, marques 
+équivalentes, stock actuel, emplacement en entrepôt, fournisseur, historique des prix, dernier achat, 
+consommation moyenne et délai d'approvisionnement. Le système suggère automatiquement la pièce 
+correspondante en cas de panne. 
+
+Cahier des charges – GMAO / CMMS 
+Page 11 / 14 
+6.7 Achat automatique 
+Lorsque le stock atteint le seuil minimum, le système déclenche automatiquement le workflow complet : 
+création de la demande d'achat, envoi pour approbation, génération du bon de commande, envoi au 
+fournisseur par e-mail, suivi de la livraison, et réception des articles dans l'inventaire. 
+6.8 Planification intelligente de la maintenance 
+Vues calendrier journalière, hebdomadaire, mensuelle et annuelle, avec planification par glisser-déposer. 
+Le système doit détecter et éviter automatiquement les conflits de disponibilité des techniciens, et 
+proposer une optimisation des plannings. 
+6.9 Notifications avancées 
+Le module de notifications (chapitre 3.7) est étendu aux événements suivants : maintenance manquée, 
+arrêt machine, redémarrage machine, échéance d'étalonnage, échéance d'inspection, et retard 
+fournisseur. Les canaux de diffusion incluent l'e-mail, le SMS, les notifications mobiles push et, en option, 
+WhatsApp. 
+6.10 Score de santé de la machine 
+Chaque machine se voit attribuer un score de santé (0 à 100 %), calculé à partir du nombre de pannes, 
+des vibrations, de la température, de l'historique de maintenance et des heures de fonctionnement. 
+Exemple : Machine A – Santé : 96 % (Excellent). 
+6.11 Historique de maintenance (timeline) 
+L'historique de chaque machine est présenté sous forme de frise chronologique (timeline) retraçant les 
+événements clés : installation, vidanges, remplacements de pièces, pannes, maintenances préventives, 
+remise en service, etc. 
+6.12 Gestion documentaire 
+Catégorie Documents 
+Documentation technique Manuels utilisateur, schémas électriques, plans hydrauliques, schémas de 
+câblage 
+Documents administratifs Certificats, documents de garantie, rapports d'inspection 
+Médias Photos, vidéos 
+6.13 Checklists numériques avancées 
+Type de champ Exemples 
+Cases à cocher Tâche réalisée / non réalisée 
+Valeurs numériques Température, pression, niveau 
+Listes déroulantes Sélection d'un état parmi une liste 
+Pass / Fail Résultat binaire d'un test 
+Signature Signature numérique du technicien 
+
+Cahier des charges – GMAO / CMMS 
+Page 12 / 14 
+Type de champ Exemples 
+Photo Preuve visuelle de l'intervention 
+Note vocale Commentaire audio du technicien 
+6.14 Saisie vocale 
+Le technicien peut dicter une observation (par exemple : « le roulement fait du bruit ») ; l'application 
+convertit automatiquement la parole en texte et l'associe à l'ordre de travail. 
+6.15 Géolocalisation (GPS) 
+Pour les interventions sur site, le système peut suivre la position du technicien, ainsi que ses heures 
+d'arrivée et de départ sur chaque site d'intervention. 
+6.16 Gestion des techniciens 
+• Compétences et certifications 
+• Heures de travail et disponibilité 
+• Performance et historique des interventions réalisées 
+• Temps moyen de réparation par technicien 
+6.17 Support multi-site 
+L'application doit permettre de gérer plusieurs usines, bâtiments, entrepôts, départements et lignes de 
+production au sein d'une même organisation. 
+6.18 Intégration IoT 
+Connexion à des capteurs installés sur les équipements, avec création automatique d'un ordre de travail 
+lorsqu'un seuil critique est dépassé : 
+Capteur Donnée surveillée 
+Température Température de fonctionnement 
+Pression Pression hydraulique/pneumatique 
+Humidité Taux d'humidité ambiant 
+Vibration Niveau vibratoire 
+Courant / Tension Paramètres électriques 
+RPM Vitesse de rotation 
+Niveau d'huile Niveau de lubrifiant 
+6.19 Analyse des coûts 
+• Coût de main d'œuvre 
+• Coût des pièces de rechange 
+• Coût des temps d'arrêt 
+• Coût fournisseur 
+
+Cahier des charges – GMAO / CMMS 
+Page 13 / 14 
+• Coût du cycle de vie de la machine 
+• Suivi du budget de maintenance 
+6.20 Analyse des pannes 
+Pour chaque panne : cause racine, symptômes, action corrective, temps de réparation, technicien 
+intervenu, pièces utilisées. Génération automatique d'une analyse de Pareto des causes de pannes. 
+6.21 Cycle de vie des équipements 
+Suivi des étapes du cycle de vie : Commandé → Reçu → Installé → Opérationnel → En maintenance → 
+Reconditionné → Retiré → Mis au rebut. 
+6.22 Journal d'audit avancé 
+Traçabilité complète des actions : création, modification ou suppression d'un équipement, approbation 
+des ordres de travail, avec identification de l'utilisateur et horodatage de chaque action. 
+6.23 Portail fournisseurs 
+Un portail dédié permet aux fournisseurs de consulter leurs bons de commande, confirmer les livraisons, 
+téléverser leurs factures et mettre à jour le statut d'expédition. 
+6.24 Gestion d'entrepôt 
+Gestion fine du stockage : étagères, casiers, emplacements, mouvements de stock, historique 
+d'inventaire et scan de codes-barres. 
+6.25 Application mobile avancée 
+En complément du chapitre 3.10, l'application mobile doit permettre de travailler hors-ligne avec 
+synchronisation différée, scanner des QR codes, prendre des photos, compléter des checklists, signer les 
+ordres de travail et recevoir des notifications push. 
+6.26 Analytique prédictive 
+• Prévision des pannes futures 
+• Prévision de la demande en pièces de rechange 
+• Prévision des coûts de maintenance 
+• Estimation des dates de remplacement des équipements 
+6.27 Rapports personnalisés 
+Génération de rapports filtrables par machine, département, technicien, fournisseur, période, type de 
+maintenance, coût ou temps d'arrêt, exportables en PDF, Excel ou CSV. 
+7. Livrables attendus 
+Livrable Contenu 
+Code source Backend (API), Frontend, scripts de déploiement (Docker) 
+
+Cahier des charges – GMAO / CMMS 
+Page 14 / 14 
+Livrable Contenu 
+Base de données Schéma SQL, diagramme ER, script de migration 
+Documentation API Documentation Swagger / OpenAPI 
+Documentation technique Architecture, guide d'installation, guide de déploiement 
+Documentation utilisateur Manuel d'utilisation par rôle (Admin, Responsable, Technicien) 
+Application Application web responsive + fonctionnalités mobiles (scan QR, photos) 
+8. Contraintes et hypothèses 
+• Le projet doit respecter les bonnes pratiques de génie logiciel (code propre, architecture claire, 
+tests). 
+• L'application doit être déployable via Docker sur l'infrastructure de l'entreprise ou dans le cloud. 
+• La documentation technique et utilisateur doit être livrée en complément du code source. 
+• Le calendrier de réalisation et le budget seront définis conjointement avec le prestataire retenu. 
+Annexe – Glossaire 
+Terme Définition 
+GMAO / CMMS Gestion de Maintenance Assistée par Ordinateur / Computerized Maintenance 
+Management System 
+MTBF Mean Time Between Failures – temps moyen entre pannes 
+MTTR Mean Time To Repair – temps moyen de réparation 
+OEE Overall Equipment Effectiveness – taux de rendement global 
+RBAC Role Based Access Control – contrôle d'accès basé sur les rôles 
+JWT JSON Web Token – standard d'authentification 
+IoT Internet of Things – Internet des objets 
+ 

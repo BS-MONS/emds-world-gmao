@@ -1,0 +1,34 @@
+.expo/
+mobile/.expo-*/
+.env
+backend/.env
+
+# Dependencies (reconstructable via npm install / pip install -r requirements.txt)
+node_modules/
+backend/.venv/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+.pytest_cache/
+pytest-cache-files-*/
+
+# Build outputs (reconstructable via npm run build / pyinstaller)
+frontend/dist/
+backend/build/
+backend/dist/
+
+# Log output
+*.log
+
+# Throwaway SQLite DB created by the backend test suite (see tests/conftest.py)
+backend/tests/test_gmao.db
+
+# Trained predictive-maintenance model (regenerated from the DB at runtime)
+backend/app/data/*.joblib
+
+# Local editor and OS metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

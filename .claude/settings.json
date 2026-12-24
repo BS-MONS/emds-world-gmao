@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp gmao.db /tmp/gmao_verify_test.db)",
+      "Bash(DATABASE_URL=\"sqlite:///$\\(pwd\\)/gmao_verify_test.db\" python -m uvicorn app.main:app --port 8123)",
+      "Bash(echo \"started with pid $!\")",
+      "Read(//tmp/**)",
+      "Bash(DATABASE_URL=\"sqlite:///gmao_verify_test.db\" python -m uvicorn app.main:app --port 8123)",
+      "Bash(kill %1)",
+      "Bash(cp gmao.db gmao_verify_test.db)",
+      "Bash(\"/c/Users/xyzha/Desktop/emds world/.venv/Scripts/python\" check_bot2.py)",
+      "Bash(sed -E 's/.*\"access_token\":\"\\([^\"]+\\)\".*/\\\\1/' /c/Users/xyzha/AppData/Local/Temp/claude/c--Users-xyzha-Desktop-emds-world/6d93e12f-83bf-4dac-9e49-a327bd925eb0/scratchpad/login.json)",
+      "Bash(time curl -s http://127.0.0.1:8000/api/predictive/at-risk?limit=5 -H 'Authorization: Bearer __CMDSUB_OUTPUT__' -o /c/Users/xyzha/AppData/Local/Temp/claude/c--Users-xyzha-Desktop-emds-world/6d93e12f-83bf-4dac-9e49-a327bd925eb0/scratchpad/atrisk.json)",
+      "Read(//c//**)"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "EMDS World",
+  "short_name": "EMDS World",
+  "description": "Industrial maintenance management for technicians and managers",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f6",
+  "theme_color": "#0f766e",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/emds-world-logo.png",
+      "sizes": "1536x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{o as e,r as t,s as n}from"./index-Daj60ADN.js";var r=n(e(),1);function i(){let[e]=(0,r.useState)(()=>t.getCurrentUserRole());return e}export{i as t};
